@@ -1,0 +1,39 @@
+html {
+    background-color: #131418;
+    font-family: monospace;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+}
+
+#player {
+  width: 60px;
+  height: 50px;
+  background-color: #ffffff;
+  position: absolute;
+  left: 50px;
+  top: 50px;
+  transition: transform 0.08s linear;
+}
+
+.obstacle {
+    background-color: #8585ff;
+    position: absolute;
+    z-index: -1;
+}
+
+#score {
+    align-self: flex-end;
+    font-family: inherit;
+    color: #ffffff;
+    font-size: calc(5vw + 2vh);
+    padding: 32px;
+}
