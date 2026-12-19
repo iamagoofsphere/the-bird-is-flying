@@ -174,6 +174,10 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
+document.addEventListener("pointerdown", () => {
+    playerVy = jumpStrength;
+})
+
 function animate() {
     obstacleInterval -= 1;
     if (obstacleInterval <= 0) {
