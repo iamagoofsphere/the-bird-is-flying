@@ -1,17 +1,18 @@
 const player = document.querySelector("#player");
 const scoreText = document.querySelector("#score")
-const gravity = 0.35;
+const gravity = 1000;
 const obstacles = [];
-const obstacleIntervalRate = 100;
-const jumpStrength = -8;
+const obstacleIntervalRate = 2;
+const jumpStrength = -450;
 const obstacleCenterWindow = 400;
 let obstacleInterval = obstacleIntervalRate;
-let playerY = window.innerHeight / 2 - player.offsetHeight;
 let playerX = 50;
+let playerY = window.innerHeight / 2 - player.offsetHeight;
 let playerVy = jumpStrength;
 let obstacleCenter = Math.random() * (window.innerHeight - 300) + 150;
 let lastObstacleCenter = obstacleCenter;
 let score = 0;
+let lastFrame = 0
 
 function createObstacle() {
     const obstacleGap = 200;
@@ -133,9 +134,10 @@ function checkOverlap(verticesA, verticesB) {
     return true;
 }
 
-function playerUpdate() {
-    playerVy += gravity
-    playerY += playerVy
+function playerUpdate(dt) {
+    console.log(playerY, playerVy)
+    playerVy += gravity * dt
+    playerY += playerVy * dt
 }
 
 function CheckBounds() {
@@ -172,8 +174,17 @@ document.addEventListener("pointerdown", () => {
     playerVy = jumpStrength;
 })
 
-function animate() {
-    obstacleInterval -= 1;
+function animate(timestamp) {
+    let deltaTime = (timestamp - lastFrame) / 1000
+    lastFrame = timestamp
+
+    if (isNaN(deltaTime)) {
+        deltaTime = 0.05
+    }
+
+    console.log(deltaTime)
+
+    obstacleInterval -= deltaTime;
     if (obstacleInterval <= 0) {
         createObstacle();
     }
@@ -181,7 +192,7 @@ function animate() {
     for (let i = obstacles.length - 1; i >= 0; i--) {
         const obstacle = obstacles[i]
 
-        obstacle.x -= 3;
+        obstacle.x -= 150 * deltaTime;
         obstacle.style.left = obstacle.x + "px"
 
         if (obstacle.x < -50 - obstacle.offsetWidth) {
@@ -191,26 +202,19 @@ function animate() {
     }
 
     if (obstacles.length > 0) {
-        if (obstacles[0].x <= 0 && !(obstacles[0].x <= -3)) {
+        if (obstacles[0].x <= 0 && !(obstacles[0].x <= 0 - 150 * deltaTime)) {
             score += 1;
             scoreText.textContent = "Score: " + score
         }
     }   
 
-    if (document.documentElement.clientHeight != document.documentElement.scrollHeight) {
-        console.log("difference")
-    }
-    if (document.documentElement.clientWidth != document.documentElement.scrollWidth) {
-        console.log("difference")
-    }
-
-    playerUpdate();
+    playerUpdate(deltaTime);
     if (CheckBounds()) {
         gameOver()
     };
     player.style.top = playerY + "px";
     player.style.left = playerX + "px";
-    player.style.transform = `rotate(${playerVy * 3}deg)`;
+    player.style.transform = `rotate(${playerVy / 25}deg)`;
 
     for (const obstacle of obstacles.slice(0,2)) {
         const obstacleVertices = getVertices(obstacle, 0);
