@@ -135,7 +135,6 @@ function checkOverlap(verticesA, verticesB) {
 }
 
 function playerUpdate(dt) {
-    console.log(playerY, playerVy)
     playerVy += gravity * dt
     playerY += playerVy * dt
 }
@@ -181,8 +180,6 @@ function animate(timestamp) {
     if (isNaN(deltaTime)) {
         deltaTime = 0.05
     }
-
-    console.log(deltaTime)
 
     obstacleInterval -= deltaTime;
     if (obstacleInterval <= 0) {
